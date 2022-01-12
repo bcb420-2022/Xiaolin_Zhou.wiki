@@ -1,9 +1,9 @@
 __TOC__
-= Xiaolin Zhou's Wiki =
+Xiaolin Zhou's Wiki
 
 This repository wiki will be the main location for wiki updates by Xiaolin Zhou for BCB420.
 
-== Author Information ==
+= Author Information =
 
 {|
 |-
@@ -13,7 +13,7 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 |}
 
 
-== Jounal 1 ==
+= Jounal 1 =
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/1.-Course-Set-Up Course Set Up]
 
-== Homework Assignment - Due March 1, 2022 ==
+= Homework Assignment - Due March 1, 2022 =
