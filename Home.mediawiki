@@ -1,0 +1,31 @@
+__TOC__
+= Xiaolin Zhou's Wiki =
+
+This repository wiki will be the main location for wiki updates by Xiaolin Zhou for BCB420.
+
+== Author Information ==
+
+{|
+|-
+| *Name: Xiaolin Zhou
+| *E-mail: xiaolin.zhou@mail.utoronto.ca
+| *Major: Bioinformatics and Computational Biology
+|}
+
+
+== Jounal 1 ==
+1. [Course Setup]
+
+== Homework Assignment - Due March 1, 2022 ==
+
+See quercus for details.
+
+== Annotation Resources ==
+
+{|
+!width="50%"| Annotation Resource
+!width="50%"| Student
+|-
+| [https://github.com/bcb420-2021/ExampleStudent/wiki/Gene-Ontology---example-annotation-resource Gene Ontology(GO) ]
+| Example Student
+|}
