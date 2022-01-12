@@ -17,15 +17,3 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/1.-Course-Set-Up Course Set Up]
 
 == Homework Assignment - Due March 1, 2022 ==
-
-See quercus for details.
-
-== Annotation Resources ==
-
-{|
-!width="50%"| Annotation Resource
-!width="50%"| Student
-|-
-| [https://github.com/bcb420-2021/ExampleStudent/wiki/Gene-Ontology---example-annotation-resource Gene Ontology(GO) ]
-| Example Student
-|}
