@@ -5,12 +5,9 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 
 = About =
 
-{|
-|-
-| *Name: Xiaolin Zhou
-| *E-mail: xiaolin.zhou@mail.utoronto.ca
-| *Major: Bioinformatics and Computational Biology
-|}
+*Name: Xiaolin Zhou<br>
+*E-mail: xiaolin.zhou@mail.utoronto.ca<br>
+*Major: Bioinformatics and Computational Biology<br>
 
 
 = Course Journals =
