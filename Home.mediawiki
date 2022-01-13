@@ -1,5 +1,6 @@
 __TOC__
-Xiaolin Zhou's Wiki
+'''Xiaolin Zhou's Wiki'''
+
 This repository wiki will be the main location for wiki updates by Xiaolin Zhou for BCB420.
 
 = About =
@@ -12,7 +13,19 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 |}
 
 
-= Course Journal =
-1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/1.-Account-Set-Up Account Set Up]
+= Course Journals =
+== Journal 1 == 
+1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/1.-Account-Set-Up Account Set Up]<br>
+2. [Doker Set Up]
 
-= Homework Assignment - Due March 1, 2022 =
+= Assignments =
+== Homework Assignment 1 - Due 1, Mar, 2022 ==
+== Homework Assignment 2 - Due 8, Mar, 2022 ==
+== Homework Assignment 3 - Due 22, Mar, 2022 ==
+
+= Important Dates =
+1. [https://q.utoronto.ca/courses/248455/assignments/syllabus Syllabus]
+
+= Reference =
+1. http://steipe.biochemistry.utoronto.ca/abc/index.php/Computational_Systems_Biology_Main_Page
+
