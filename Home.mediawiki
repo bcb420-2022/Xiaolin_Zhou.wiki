@@ -1,4 +1,4 @@
- __TOC__
+__TOC__
 '''Xiaolin Zhou's Wiki'''
 
 This repository wiki will be the main location for wiki updates by Xiaolin Zhou for BCB420.
