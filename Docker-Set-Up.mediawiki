@@ -10,8 +10,8 @@ Date Completed: 2022-01-13<br>
 1. Download and install R.(Completed inBCB410)<br>
 2. Download and install RStudio. (Completed in BCB410)<br>
 3. Download and install [https://www.docker.com/products/docker-desktop docker desktop]<br>
-4. Launch BCB420 container by running the following command in Teminal "docker run -e PASSWORD=changeit --rm \
-  -v "$(pwd)":/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2021"<br>
+4. Launch BCB420 container by running the following command in Teminal 
+  docker run -e PASSWORD=changeit --rm -v "$(pwd)":/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2021"<br>
 5. Run Docker Desktop to confirm that the container was running<br>
 6. Webpage with address --- localhost:8787 --- was opened in Safari, and use "rstudio"/"changeit" were used to log in<br>
 7. Create and save the Notebook to the docker RStudio<br>
