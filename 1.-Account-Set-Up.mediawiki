@@ -27,6 +27,5 @@ Date Completed: 2022-01-13<br>
 2. Next step is installing and setting up Docker.
 
 = Reference =
-1. https://bcb420-2022.github.io/General_course_prep/wiki.html#editing-basics<br>
-2. https://bcb420-2022.github.io/General_course_prep/journal.html<br>
+1. Steipe, B. (2020). BCB420 - Computational System Biology. BCB420 - Computational System Biology. Retrieved January 13, 2022, from https://bcb420-2020.github.io/General_course_prep/
 
