@@ -24,5 +24,5 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 1. [https://q.utoronto.ca/courses/248455/assignments/syllabus Syllabus]
 
 = Reference =
-1. http://steipe.biochemistry.utoronto.ca/abc/index.php/Computational_Systems_Biology_Main_Page
+1. Steipe, B. (2020). BCB420 - Computational System Biology. BCB420 - Computational System Biology. Retrieved January 13, 2022, from https://bcb420-2020.github.io/General_course_prep/
 
