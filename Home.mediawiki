@@ -13,7 +13,7 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 = Course Journals =
 == Journal 1 == 
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/1.-Account-Set-Up Account Set Up]<br>
-2. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Docker-Set-Up Doker Set Up]
+2. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/2.-Docker-Set-Up Doker Set Up]
 
 = Assignments =
 == Homework Assignment 1 - Due 1, Mar, 2022 ==
