@@ -23,7 +23,7 @@ Date Completed: 2022-01-13<br>
 '''Task Completed'''
 
 = Conclusion and Future Direction =
-1. This task helped me learn how to edit wiki pages and being added to the organization on Github.
+1. This task helped me learn how to edit wiki pages and being added to the organization on Github.<br>
 2. Next step is installing and setting up Docker.
 
 = Reference =
