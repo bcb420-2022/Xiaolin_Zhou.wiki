@@ -15,7 +15,12 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/1.-Account-Set-Up Account Set Up]<br>
 2. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/2.-Docker-Set-Up Doker Set Up]
 
+
 = Assignments =
+== Assignment 1 ==
+1. [Data set selection and initial Processing]<br>
+
+= Homework Assignments =
 == Homework Assignment 1 - Due 1, Mar, 2022 ==
 == Homework Assignment 2 - Due 8, Mar, 2022 ==
 == Homework Assignment 3 - Due 22, Mar, 2022 ==
