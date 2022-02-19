@@ -18,7 +18,7 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 
 = Assignments =
 == Assignment 1 ==
-1. [Data set selection and initial Processing]<br>
+1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-1:-Data-set-selection-and-initial-Processing Data set selection and initial Processing]<br>
 
 = Homework Assignments =
 == Homework Assignment 1 - Due 1, Mar, 2022 ==
