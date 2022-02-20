@@ -1,0 +1,59 @@
+= Objective =
+Find an interesting RNASeq dataset from GEO and process the data with cleaning, mapping, and normalization.
+<br>
+Time Estimated: 15h;
+Time Taken: 24h<br>
+Date Started: 2022-02-11; 
+Date Completed: 2022-02-19<br>
+
+= Procedure =
+'''1. Find the interesting RNA-seq data for human cell or tissue in GEO database.'''
+* Run the code shown in Lecture 3 to query the dataset from the GEO database. By entering keywords in SQL searching, such as <code>‎gpl.organism LIKE '%Homo sapiens%'</code> filtered for human genes, <code>‎gse.submission_date > '2015-01-01'</code> filtered for data after 2015, and <code>gpl.technology LIKE '%high-throughput seq%'</code> filtered for RNA sequencing data.
+* Select the interesting RNA-seq data for human cell or tissue in GEO database.
+** The data should have counts data and more than three biological replicates.
+** The selected data: '''GSE160792''': [https://www.nature.com/articles/s41467-020-20848-z Expanding the transcriptomic sequence space in leukaemia by RUNX1/RUNX1T1-mediated alternative splicing]
+* Read the paper of the dataset
+** The paper focused on the mechanisms of RUNX1/RUNX1T1 mediates the alternative splicing event that influences the transcription results in leukemia patients. 
+** The RUNX1/RUNX1T1 encodes an essential transcription factor, which involves in the initiation and maintenance of acute leukemia by affecting the alternative splicing. Kasumi-1 cell line is an intensively investigated model system of Acute myeloid leukemia with translocation. So this dataset could help scientists understand the underlying mechanism of RUNX1/RUNX1T1-associated splicing events.
+** The author hypothesized that differential splicing events can arise from the selection of alternative TSSs under the control of the fusion protein.
+** Control group: Kasumi-1 cells treated with siMM; Testing group: Kasumi-1 cells with RUNX1/RUNX1T1 knockdown treated with siRR
+** Replicates: There are three replicates for two samples. Sample_K1_I, Sample_K1_II, Sample_K1_III, Sample_K6_I, Sample_K6_II, Sample_K6_III.
+** Data Size: 39262 rows (genes) with 10 columns (gene_id, gene_symbol, cluster_size, exon_size, and six samples). 
+** Row identifiers: Unique ensemble ids.
+<br>
+'''2. Clean the data and map to HUGO symbols.'''
+* Duplicate row identifiers: no duplicated ensemble ids
+* Filter low count: Since the number of replicates is 3, we set n = 3 for cpm calculation to filter out lower counts.
+* Compared with the original dataset,  21953 genes were remained after filtering out genes with low counts.
+* Used biomaRt package to map the ensembl ids of the genes to their corresponding HGNC symbols. 
+* Cleaned the rows that unmapped gene symbols as well as the duplicates with outdated symbols and SNORs.
+* Check if mapped HGNC symbols are unique.
+* Set the row names of the dataset to HGNC symbols.
+* Filtered and mapped dataset: 16970 rows across 6 columns.
+<br>
+'''3. Data Visualization before Normalization.'''
+* Density plot: Normal distribution with a small local peak before the real peak.
+
+'''4. Apply Normalization and Data Visualization after Normalization.'''
+* We applied TMM normalization on the dataset since TMM is designed for RNASeq data and helps control for library size.
+** Used edgeR package to perform TMM normalization with code referenced from Lecture 4.
+* Density plot: There was no significant change after the normalization. The up-curve became more overlapped and closely clustered after normalization.
+* The MDS plot after normalization indicates the same group of replicates are more closely clustered with variation removed.
+<br>
+
+= Result =
+1. The RNA-seq data was cleaned and mapped.
+* [https://github.com/bcb420-2022/Xiaolin_Zhou/blob/main/Assignment1.Rmd Assignment1.Rmd]
+* [https://github.com/bcb420-2022/Xiaolin_Zhou/blob/main/Assignment1.html Assignment1.html]
+
+= Conclusion and Future Direction =
+1. The cleaning and mapping processes are the standard pipeline for initial process of RNA-seq data. The cleaning process ensure there is no outliers and data with insignificant informations in the data. And the mapping to HGNC symbols provides isolates in data with unique identifiers since some previous data generation works with different identifiers than what we need for the analysis.<br>
+2. Normalization process is essential since RNASeq is concerned with relative changes in expression between various conditions and expression values that are not absolute. Besides, read counts are associated with the length of a transcript. The longer the transcript the more likely you are to have reads for that transcript. Therefore, we should normalized the counts to reduce the variation within the expression counts.<br>
+3. Processing and analyzing the data follow the future guidelines in Assignment 2.
+<br>
+
+= Reference =
+1. Isserlin, R. (2021). Lecture 5: Data exploration and Identifier mapping. BCB420 - Computational System Biology. Retrieved February 19, 2022.<br>
+2. Grinev, V.V., Barneh, F., Ilyushonak, I. M., Nakjang, S., Smink, J., van Oort, A., Clough, R., Seyani, M., McNeill, H., Reza, M., Martinez-Soria, N., Assi, S. A., Ramanouskaya, T. V., Bonifer, C., &amp; Heidenreich, O. (2021). Runx1/RUNX1T1 mediates alternative splicing and reorganises the transcriptional landscape in leukemia. *Nature News*. Retrieved February 19, 2022, from https://www.nature.com/articles/s41467-020-20848-z <br>
+3. HUGO Gene Nomenclature Committee. (2022). BioMart help. Retrieved February 18, 2022. https://www.genenames.org/help/biomart
+
