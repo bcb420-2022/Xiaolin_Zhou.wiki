@@ -41,4 +41,5 @@ There are five external identifiers for annotated genes --- HGNC, NCBI Entrez Ge
 
 = Reference =
 1. Safran, M., Dalah, I., Alexander, J., Rosen, N., Iny Stein, T., Shmoish, M., Nativ, N., Bahir, I., Doniger, T., Krug, H., Sirota-Madi, A., Olender, T., Golan, Y., Stelzer, G., Harel, A., & Lancet, D. (2010). GeneCards Version 3: the human gene integrator. Database : the journal of biological databases and curation, 2010, baq020. https://doi.org/10.1093/database/baq020
+<br>
 2. Database, G. C. H. G. (2010). Genecards®: The Human Gene Database. GeneCards. Retrieved March 1, 2022, from https://www.genecards.org/ 
