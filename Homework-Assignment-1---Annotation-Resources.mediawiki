@@ -15,23 +15,22 @@ Date Completed: 2022-02-28<br>
 <br>
 
 = Questions for database =
- Find out the following information:
-'''1. What sort of data is it? What sort of information does it offer us?'''
+'''1. What sort of data is it? What sort of information does it offer us?'''<br>
 [https://www.genecards.org GeneCards] contains a comprehensive, authoritative annotation about human genes. Its gene-centric content is automatically mined and integrated from over 80 digital sources, resulting in a web-based deep-linked card for each of >73 000 human gene entries, encompassing the following categories: protein coding, pseudogene, RNA gene, genetic locus, cluster and uncategorized. Moreover, it identifies similar genes with shared annotations, and finds set-shared annotations by descriptor enrichment analysis. GeneCards also offers gene's functional information and gene-related research reagents.
 <br>
-'''2. When and where was it published? Was it published?'''
+'''2. When and where was it published? Was it published?'''<br>
 GeneCards published on 2010.
 <br>
-'''3.Is this annotation set updated regularly or is it a static source?'''
+'''3.Is this annotation set updated regularly or is it a static source?'''<br>
 Yes, GeneCards updates every three years.
 <br>
-'''4. Where can I find this data? (link to the download web address or ftp site or publication where it can be found)'''
+'''4. Where can I find this data? (link to the download web address or ftp site or publication where it can be found)'''<br>
 The published database can be found [https://www.genecards.org here].
 <br>
-'''5. How is the data formatted and released? Does it exist in some sort of standard file format?'''
+'''5. How is the data formatted and released? Does it exist in some sort of standard file format?'''<br>
 The data is formatted and released as text delimit format.
 <br>
-'''6. What identifiers are associated with these annotations?'''
+'''6. What identifiers are associated with these annotations?'''<br>
 There are five external identifiers for annotated genes --- HGNC, NCBI Entrez Gene, Ensembl id, OMIM, and UniProtKB/Swiss-Prot.
 <br>
 
