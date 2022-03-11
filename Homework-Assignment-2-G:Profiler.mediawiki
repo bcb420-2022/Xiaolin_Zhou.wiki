@@ -52,13 +52,13 @@ There are four different ovarian subtypes --- Immuno, Mesenchymal, Proliferative
 
 '''6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?'''<br>
 1. With gene size from 1-10000, we obtain 19 results that have TFEC intersections:
-response to stimulus GO:0050896
-response to stress GO:0006950
-cellular response to stimulus GO:0051716
-positive regulation of biological process GO:0048518 
-positive regulation of cellular process GO:0048522
-positive regulation of macromolecule metabolic process GO:0010604
-positive regulation of metabolic process GO:0009893
+response to stimulus GO:0050896<br>
+response to stress GO:0006950<br>
+cellular response to stimulus GO:0051716<br>
+positive regulation of biological process GO:0048518 <br>
+positive regulation of cellular process GO:0048522<br>
+positive regulation of macromolecule metabolic process GO:0010604<br>
+positive regulation of metabolic process GO:0009893<br>
 ...
 <br>
 2.With gene size from 5-200, we obtain 0 results that have TFEC intersections.
