@@ -1,0 +1,69 @@
+= Objective =
+Run [https://biit.cs.ut.ee/gprofiler/gost g:Profiler] to do enrichment analysis with given query set and parameters.
+<br>
+Time Estimated: 2h;
+Time Taken: 2h<br>
+Date Started: 2022-03-10; 
+Date Completed: 2022-03-10<br>
+'''Late submission due to sickness.'''
+
+= Procedure =
+'''1. Set the parameters for g:Profiler and upload given gene list'''
+* Data Resources: 
+**Gene ontology -> GO biological process
+**Biological pathways -> Reactomes and Wikipathways
+*Advanced Threshold:
+**Significance threshold -> Benjamini-hochberg FDR
+
+'''2. Bonus: Look into TFEC (ensembl gene id:ENSG00000105967)'''
+
+<br>
+
+= Questions =
+'''1. What is the top term returned in each data source?'''<br>
+*GO biological process: Immune system process GO:0002376
+*Reactome: Immune system REAC:R-HSA-168256
+*Wikipathways: TYROBP causal network in microglia WP:WP3945
+<br>
+
+'''2. How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)'''<br>
+*GO biological process: 2748
+*Reactome: 2041
+*Wikipathways: 63
+<br>
+
+'''3.How many genes from our query are found in the above genesets?'''<br>
+*GO biological process: 287
+*Reactome: 218
+*Wikipathways: 27
+<br>
+
+'''4. Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?'''<br>
+Yes, the result were changed.
+The top terms were changed to:
+*GO biological process: antigen processing and presentation GO:0019882
+*Reactome: Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell REAC:R-HSA-198933
+*Wikipathways: TYROBP causal network in microglia WP:WP3945
+<br>
+
+'''5. Which of the 4 ovarian cancer expression subtypes do you think this list represents?'''<br>
+There are four different ovarian subtypes --- Immuno, Mesenchymal, Proliferative and Differential. By scanning the names of the pathways, the gene list might represent immuno since the pathways and functions are closely related to immune.
+<br>
+
+'''6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?'''<br>
+1. With gene size from 1-10000, we obtain 19 results that have TFEC intersections:
+response to stimulus GO:0050896
+response to stress GO:0006950
+cellular response to stimulus GO:0051716
+positive regulation of biological process GO:0048518 
+positive regulation of cellular process GO:0048522
+positive regulation of macromolecule metabolic process GO:0010604
+positive regulation of metabolic process GO:0009893
+...
+<br>
+2.With gene size from 5-200, we obtain 0 results that have TFEC intersections.
+
+<br>
+
+= Reference =
+1. Uku Raudvere, Liis Kolberg, Ivan Kuzmin, Tambet Arak, Priit Adler, Hedi Peterson, Jaak Vilo. g:Profiler: a web server for functional enrichment analysis and conversions of gene lists (2019 update) Nucleic Acids Research 2019; doi:10.1093/nar/gkz369
