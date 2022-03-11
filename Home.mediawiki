@@ -21,8 +21,8 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-1:-Data-set-selection-and-initial-Processing Data set selection and initial Processing]<br>
 
 = Homework Assignments =
-1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-1---Annotation-Resources Homework Assignment 1]
-2. [Homework Assignment 2]
+1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-1---Annotation-Resources Homework Assignment 1]<br>
+2. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-2-G:Profiler Homework Assignment 2]
 
 = Important Dates =
 1. [https://q.utoronto.ca/courses/248455/assignments/syllabus Syllabus]
