@@ -1,0 +1,80 @@
+= Objective =
+Take the normalized expression data processed with the requirements in Assignment 1. And then rank and visualize the genes according to differential expression. Perform thresholded over-representation analysis to highlight dominant themes in the top set of genes.
+<br>
+Time Estimated: 20h;
+Time Taken: 30h<br>
+Date Started: 2022-03-11; 
+Date Completed: 2022-03-16<br>
+
+= Procedure =
+'''1. Introduce the results and data processed from Assignment 1.'''
+* Load the required packages for assignment 1: BiocManager, GEOmetadb, knitr, edgeR, magrittr, kableExtra, ggplot2
+* Load the data from A1.
+* Briefly summarized the procedure of data cleaning, mapping, and normalization.
+* Prepare the data with right format for following differential gene expression analysis.
+* Detailed information is [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-1:-Data-set-selection-and-initial-Processing here].
+
+<br>
+
+
+'''2. Differential Gene Expression.'''
+* Install required packages in this assignment: ComplexHeatmap, limma.
+* Load the data saved in Assignment 1.
+* Visualize the data by heatmap for a preview of normalized data.
+* Check if AML differentially expressed in our samples with t.test and positive and negative samples.
+* Use Limma to control for different variables and build a linear model for gene expression.
+* Improve our results if we account for the replicate variability and build the model involving replicates.
+* Use edgeR package for processing RNASeq data and calculating the differential expression with BH correction.
+* Compare the results from the two different models Limma vs Quasi liklihood.
+* Compare the results from the two different models and highlight the gene of interest --- '''RUNX1T1'''.
+* Draw volcano plot or MA plot with interested gene highlighted.
+* Visualize the top hits using heatmap.
+<br>
+'''3. Threshold over-representation analysis.'''
+*  g:profiler was chosen to do the analysis since it is a well-known web server for gene enrichment analysis and it includes more than 9 annotation gene sets, such as GO and KEGG.The p-value threshold used was 0.05. 
+
+* Up-regulated, down-regulated, and complete gene lists ranked by expression (Genes that are significantly expressed) were in the directory of <code>./data</code>:
+** AML_upregulated_genes.txt
+** AML_downregulated_genes.txt
+** AML_ranked_genelist.txt
+** AML_complete_genelist.txt
+
+* Used g:profiler to query above gene lists:
+** resources: GO biological process, Reactome, and WikiPathways.
+** Advanced options: Benjamini–Hochberg FDR, 0.05 threldshold.
+** Similar process is [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-2-G:Profiler here].
+
+'''4. Interpretation.'''
+* Extracted the differentially expressed gene list from the original data set and did over-representation analysis. Compare the result with the mechanisms and conclusions mentioned in the original paper.
+* Find more publications to support the our query results.
+
+= Result =
+* Obtain differential expressed gene list with logFoldChange, p-value, and p-value after BH correction.
+* Annotate the up-regulated, down-regulated, and complete differential expressed genes to explore their functions and mechanisms.
+
+= Conclusion and Future Direction =
+1. Although the results from genes lists generated from Assignment 2 were not the same as the original paper, the majority of the over-representation results (ORA) support conclusions discussed in the paper. In the original paper, the gene set enrichment analysis suggests that knockdown of RUNX1/RUNX1T1 influences RNA binding proteins as well as snRNP assembly, and is associated with impaired mRNA processing, especailly the splicing pathways. Our over-representation results indicated that the pathways or chemical reactions involve macromolecules with relatively high molecular mass might be affected since the top term from functionality analysis for up-regulated, down-regulated and complete list of genes is '''cellular macromolecule metabolic process'''. The '''snRNP''' and '''RNA binding proteins''' are considered as macromolecules; therefore, the ORA results in accord with the mechanisms mentioned in the paper.<br>
+
+2. The sample and replicate models constructed by Limma package have relatively high p-value (0.1) for my gene of interest. Using the edgeR method might be one of the methods to re-check the differential expression data since edgeR package was designed for RNA-seq. I will still trying to find the issue behind this and make improvements. <br>
+
+3. The next step would be processing the DEGs with the following assignment.
+<br>
+
+= Reference =
+1. Isserlin, R. (2021). Lecture 6: Differential Expression. BCB420 - Computational System Biology. Retrieved March, 10, 2022
+
+2. Isserlin, R. (2021). Lecture 7: Annotation Dataset and Intro to Pathway Analysis. BCB420 - Computational System Biology. Retrieved March, 10, 2022.
+
+3. Grinev, V.V., Barneh, F., Ilyushonak, I. M., Nakjang, S., Smink, J., van Oort, A., Clough, R., Seyani, M., McNeill, H., Reza, M., Martinez-Soria, N., Assi, S. A., Ramanouskaya, T. V., Bonifer, C., &amp; Heidenreich, O. (2021). Runx1/RUNX1T1 mediates alternative splicing and reorganises the transcriptional landscape in leukemia. *Nature News*. Retrieved February 19, 2022, from https://www.nature.com/articles/s41467-020-20848-z
+
+4. Grinev, V., Ilyushonak, I., Clough, R., Nakjang, S., Smink, J., Martinez-Soria, N., Ramanouskaya, T., Bonifer, C., &amp; Heidenreich, O. (2019, January 1). Runx1/RUNX1T1 controls alternative splicing in the t(8;21)-positive acute myeloid leukemia cells. *bioRxiv*. Retrieved March 15, 2022, from https://doi.org/10.1101/628040 
+
+5. Yonezawa, T., Takahashi, H., Shikata, S., Liu, X., Tamura, M., Asada, S., Fukushima, T., Fukuyama, T., Tanaka, Y., Sawasaki, T., Kitamura, T., Goyama, S. (2017). The ubiquitin ligase stub1 regulates stability and activity of RUNX1 and runx1-RUNX1T1. The Journal of biological chemistry. Retrieved March 15, 2022, from https://pubmed.ncbi.nlm.nih.gov/28536267/ 
+
+6. Zhu, Y., Davis, S., Stephens, R., Meltzer, PS., Chen, Y. (2008). GEOmetadb: Powerful alternative search engine for the gene expression omnibus. *Bioinformatics* (Oxford, England). Retrieved March 16, 2022, from https://pubmed.ncbi.nlm.nih.gov/18842599/ 
+
+7. Robinson, M. D., Smyth, G. K., &amp; McCarthy, D. J. (2010). Edger: A bioconductor package for differential expression analysis of digital gene expression data. Bioinformatics (Oxford, England). Retrieved March 16, 2022, from https://pubmed.ncbi.nlm.nih.gov/19910308/ 
+
+8. Raudvere, U., Kolberg, L., Kuzmin, I., Arak, T., Adler, P., Peterson, H., Vilo, J. (2019). G:profiler: A web server for functional enrichment analysis and conversions of Gene Lists (2019 update). Nucleic acids research. Retrieved March 16, 2022, from https://pubmed.ncbi.nlm.nih.gov/31066453/ 
+
+9. Cattley , S., &amp; Arthur, J. W. (2007). BioManager: The use of a bioinformatics web application as a teaching tool in undergraduate bioinformatics training. Briefings in bioinformatics. Retrieved March 16, 2022, from https://pubmed.ncbi.nlm.nih.gov/17715151/ 
