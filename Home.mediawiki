@@ -24,7 +24,7 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 
 = Homework Assignments =
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-1---Annotation-Resources Homework Assignment 1]<br>
-2. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-2-G:Profiler Homework Assignment 2]
+2. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-2-G:Profiler Homework Assignment 2]<br>
 3. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-3---GSEA Homework Assignment 3]
 
 = Important Dates =
