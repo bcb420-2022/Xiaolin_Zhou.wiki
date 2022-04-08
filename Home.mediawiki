@@ -18,9 +18,12 @@ This repository wiki will be the main location for wiki updates by Xiaolin Zhou 
 
 = Assignments =
 == Assignment 1 ==
-1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-1:-Data-set-selection-and-initial-Processing Data set selection and initial Processing]<br>
+[https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-1:-Data-set-selection-and-initial-Processing Data set selection and initial Processing]<br>
 == Assignment 2 ==
-1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-2:-Differential-Gene-expression-and-Preliminary-ORA Differential Gene expression and Preliminary ORA]<br>
+[https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-2:-Differential-Gene-expression-and-Preliminary-ORA Differential Gene expression and Preliminary ORA]<br>
+
+== Assignment 3 ==
+[https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCb420-Assignment-3 Data set Pathway and Network Analysis]<br>
 
 = Homework Assignments =
 1. [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-1---Annotation-Resources Homework Assignment 1]<br>
