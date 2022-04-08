@@ -1,0 +1,112 @@
+= Objective =
+Retrieve the ranked data that was created in Assignment #2 and perform non-thresholded pathway analysis using GSEA. And then, summarize and visualize the results using Cytoscape and the Enrichment map pipeline.
+<br>
+Time Estimated: 20h;
+Time Taken: 30h<br>
+Date Started: 2022-04-05; 
+Date Completed: 2022-04-08<br>
+
+= Procedure =
+'''1. Recap of Assignment 1.'''
+* Load the required packages for assignment 1: BiocManager, GEOmetadb, knitr, edgeR, magrittr, kableExtra, ggplot2
+* Load the data from A1.
+* Briefly summarized the procedure of data cleaning, mapping, and normalization.
+* Prepare the data with right format for following differential gene expression analysis.
+* Detailed information is [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-1:-Data-set-selection-and-initial-Processing here].
+
+<br>
+
+
+'''2. Recap of Assignment 2.'''
+* Load the data saved in Assignment 1.
+* Check if AML differentially expressed in our samples with t.test and positive and negative samples.
+* Use Limma to control for different variables and build a linear model for gene expression.
+* Improve our results if we account for the replicate variability and build the model involving replicates.
+* Use edgeR package for processing RNASeq data and calculating the differential expression with BH correction.
+* Compare the results from the two different models Limma vs Quasi liklihood.
+* Compare the results from the two different models and highlight the gene of interest --- '''RUNX1T1'''.
+* Draw volcano plot or MA plot with interested gene highlighted.
+* Visualize the top hits using heatmap.
+* Detailed information is [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/BCB420-Assignment-2:-Differential-Gene-expression-and-Preliminary-ORA here].
+<br>
+'''3. Non-threshold Geneset Enrichment Analysis.'''
+*  Load the required package for this assignment: Rcurl. 
+<code> if (!requireNamespace("RCurl", quietly = TRUE)){ 
+  install.packages("RCurl") 
+  }
+library(RCurl)</code>
+
+* '''Method''': Gene Set Enrichment Analysis ([https://www.gsea-msigdb.org/gsea/index.jsp GSEA]) was used for determining whether an a priori defined set of genes shows statistically significant, concordant differences between two biological states (e.g. phenotypes) (Subramanian, Tamayo et al., 2005; Mootha, Lindgren et al., 2003). 
+* '''Dataset''': The most current release from the baderlab geneset collection from April 1, 2022 containing GO biological process, no IEA and pathways was used. 
+** [http://download.baderlab.org/EM_Genesets/current_release/Human/symbol/Human_GOBP_AllPathways_no_GO_iea_April_01_2022_symbol.gmt Human_GOBP_AllPathways_no_GO_iea_April_01_2022_symbol.gmt].
+* The parameters were set as:
+** Maximum geneset size of 200
+** Minimum geneset size of 15
+** Gene set permutation selected
+** Collapse/Remap tp gene symbol: No collapse
+* Similar process is [https://github.com/bcb420-2022/Xiaolin_Zhou/wiki/Homework-Assignment-3---GSEA here].
+* Perform non-threshold analysis for the ranked gene list obtained from assignment 2. The parameters were set as:
+** Maximum geneset size of 200: Only keep geneset from specific and necessary pathways with smaller range.
+** Minimum geneset size of 15: Default parameter. Avoid the extremely small geneset.
+** Gene set permutation: We use arranged list, not use phenotype annotation.
+** Collapse/Remap tp gene symbol: Avoid collapse when running.
+* The summary results is [https://github.com/bcb420-2022/Xiaolin_Zhou/blob/main/data/index.html here]
+** Compare the top returns from non-threshold GSEA to the results from g:profiler (threshold over-representation analysis in Assignment 2). The top genesets returned from two platforms were correlated but not identical.
+
+
+'''4. Visualize your Gene set Enrichment Analysis in Cytoscape.'''
+* Download [https://cytoscape.org/ Cytoscape] software. Implement the additional apps: [https://apps.cytoscape.org/apps/enrichmentmap EnrichmentMap] and [https://apps.cytoscape.org/apps/autoannotate AutoAnnotate] to draw the enrichment map and annotate the clusters.
+* The default FDR q value (0.1) was used in the enrichment map setting. However, no geneset pass this threshold. After manually going over the FDR-q value, I found the top genesets have the q value greater than 0.9. I changed the q value cutoff to 0.9 and set the p value to 0.05.  191 nodes (genesets) and 471 edges (overlaps) are displayed on the network.
+* The annotation was set by using the default MCL cluster algorithm. Other parameters were set as default, except for the option of create singleton clusters and layout network.
+* The publication-ready figure were created to present clear individual pathways.
+* Collapse the network to a theme network.
+
+'''5. Dark matter analysis.'''
+* Load the files needed for dark matter analysis
+** load genesets used in the previous enrichment analysis: Human_GOBP_AllPathways_no_GO_iea_April_01_2022_symbol.gmt
+** load the expression and rank file: kas_filtered_mapped.rds
+** get GSEA results files: <code>gsea_results_files <- list.files(path = gsea_dir, pattern = "gsea_report_*.*.tsv")</code>
+* Collect the data used to calculate the dark matter from the loaded files.
+* Use Venn Diagram to show the dark matter overlaps
+** We set different color to represent different datasets:
+*** <code>A <- genes_all_gs # all genes in the gmt file</code>
+*** <code>B <- genes_sig_enriched_gs # all genes in the enrichment result</code>
+*** <code>C <- rownames(expression) # all genes in the expression</code>
+* Get the set of genes that have no annotation and search the top returns on the Uniprot.
+* Draw a heatmap of any significant genes that are not annotated to any of the pathways returned in the enrichment analysis.
+* Draw a heatmap of any significant genes that are not annotated to any pathways in entire set of pathways used for the analysis.
+
+= Result =
+* [https://github.com/bcb420-2022/Xiaolin_Zhou/blob/main/A3_XiaolinZhou.Rmd A3_XiaolinZhou.Rmd]
+* [https://github.com/bcb420-2022/Xiaolin_Zhou/blob/main/A3_XiaolinZhou.html A3_XiaolinZhou.html]
+
+= Conclusion and Future Direction =
+1. The leading genes returned in this non-threshold analysis were relevant but not identical to top genes returned in the threshold analysis performed in Assignment2. 
+* The 7th leading return in the negative subtype (NEGATIVE REGULATION OF CELLULAR CARBOHYDRATE METABOLIC PROCESS%GOBP%GO:0010677) in the non-threshold analysis is similar to the top return (cellular macromolecule metabolic process GO:BP) in the down-regulated genes in threshold analysis. 
+* Also, the 16th return in the negative subtype (POSITIVE REGULATION OF MEMBRANE PERMEABILITY%GOBP%GO:1905710) and the 22th top return in down-regulated threshold analysis both mention the positive regulation of the cellular process. 
+* The 5th leading return in the positive subtype (FC RECEPTOR SIGNALING PATHWAY%GOBP%GO:0038093) in the non-threshold analysis is associated with the top return in the Wikipathway top return by threshold analysis (TNF-alpha signaling pathway). The TNF-alpha is an inflammatory cytokine produced by macrophages/monocytes during acute inflammation. It is also known as the Fc-Fusion. the binding of monoclonal antibodies to membrane TNF on activated T cells will induce macrophages, which followed by the recognition of the Fc region of the monoclonal antibodies by Fc receptors [FcR] expressed on monocytes.<br>
+
+2. The major themes in the annotated network are kitreceptor flk2 erythropoietin, plexin extent axonogenesis, outer permeabilization permeability, demethylation hdms demethylate, and proteasomal catabolic proteolysis. 
+* Among these major biological themes,the two largest clusters for down-regulated genesets are: kitreceptor flk2 erythropoietin and plexin extent axonogenesis, which contain 11 and 10 nodes respectively.
+* Among these major biological themes,the two largest clusters for up-regulated genesets is: proteasomal catabolic proteolysis and antigenic stimulus inflammatory, which contain 6 and 5 nodes respectively.
+* The major themes for up-regulated genes are included in the results from ORA by g:profiler. g:profiler top hits for up-regulated genes are related to various metabolic process, including organonitrogen compound metabolic process, cellular protein metabolic process, and protein metabolic process. In the major themes, the proteasomal catabolic proteolysis involves chemical reactions and pathways resulting in the breakdown of a protein or peptide by hydrolysis of its peptide bonds that is mediated by the proteasome (Bult, 2019). This catabolism is the subset of metabolic pathways to break down molecules into smaller units. So the top results from the up-regulated theme network are included in the GO:BP results from the previous model constructed by threshold analysis. <br>
+3. For the dark matter analysis, the top gene returned with the highest rank is '''C1orf112'''. By searching on the Uniprot, we found this gene is associated with Uncharacterized protein C1orf112. This gene is annotated in Enzyme and pathway databases, which is not included in our database. Moreover, from the further search, the top three are annotated in the same database, which makes the not annotated in our analysis.
+From the study, the C1orf112 is one of the two novel fusion partners of RUNX1 in acute myeloid leukemia (Guastadisegni, 2010), which is the cell analysed in this paper. And the expression of this gene might significantly influence the results, so we should include the Enzyme and pathway databases for more refined analysis.<br>
+
+4. This is the last assignment. For the accuracy of the visualization of the GSEA by Cytoscape, I should delve more into the extremely large FDR q_value from the GSEA top return genesets.
+<br>
+
+= Reference =
+1. Subramanian, A., Tamayo, P., Mootha, V. K., Mukherjee, S., Ebert, B. L., Gillette, M. A., Paulovich, A., Pomeroy, S. L., Golub, T. R., Lander, E. S., & Mesirov, J. P. (2005). Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. Proceedings of the National Academy of Sciences of the United States of America, 102(43), 15545–15550. https://doi.org/10.1073/pnas.0506580102<br>
+
+2. Mootha, V., Lindgren, C., Eriksson, KF. et al. PGC-1α-responsive genes involved in oxidative phosphorylation are coordinately downregulated in human diabetes. Nat Genet 34, 267–273 (2003). https://doi.org/10.1038/ng1180<br>
+
+3.Isserlin, R. (2021). Lecture 10: Recap and GSEA. BCB420 - Computational System Biology. Retrieved March, 21, 2022. <br>
+
+4. Subramanian, A., Tamayo, P., Mootha, V. K., Mukherjee, S., Ebert, B. L., Gillette, M. A., Paulovich, A., Pomeroy, S. L., Golub, T. R., Lander, E. S., & Mesirov, J. P. (2005). Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. Proceedings of the National Academy of Sciences of the United States of America, 102(43), 15545–15550. https://doi.org/10.1073/pnas.0506580102<br>
+
+5. Institute for Systems Biology, 2019. Cytoscape, Available at: https://www.cytoscape.org. 6.Bult C. J., Blake J. A., Smith C. L., Kadin J. A., Richardson J. E. (2019). proteasomal protein catabolic process. Proteasomal protein catabolic process gene ontology term (GO:0010498). Retrieved April 5, 2022, from http://www.informatics.jax.org/vocab/gene_ontology/GO:0010498<br>
+
+6.Seitz, V., Kleo, K., Dröge, A., Schaper, S., Elezkurtaj, S., Bedjaoui, N., Dimitrova, L., Sommerfeld, A., Berg, E., von der Wall, E., Müller, U., Joosten, M., Lenze, D., Heimesaat, M. M., Baldus, C., Zinser, C., Cieslak, A., Macintyre, E., Stocking, C., Hennig, S., … Hummel, M. (2020). Evidence for a role of RUNX1 as recombinase cofactor for TCRβ rearrangements and pathological deletions in ETV6-RUNX1 ALL. Scientific reports, 10(1), 10024. https://doi.org/10.1038/s41598-020-65744-0<br>
+
+7. Guastadisegni, M. C., Lonoce, A., Impera, L., Di Terlizzi, F., Fugazza, G., Aliano, S., Grasso, R., Cluzeau, T., Raynaud, S., Rocchi, M., & Storlazzi, C. T. (2010). CBFA2T2 and C20orf112: two novel fusion partners of RUNX1 in acute myeloid leukemia. Leukemia, 24(8), 1516–1519. https://doi.org/10.1038/leu.2010.106<br>
